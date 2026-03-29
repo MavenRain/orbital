@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/orbital-core", "crates/orbital-wasm"]
+
+[workspace.package]
+edition = "2024"
