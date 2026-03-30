@@ -1,3 +1,9 @@
+//! Julian date, epoch arithmetic, and Greenwich Mean Sidereal Time.
+//!
+//! Converts TLE epoch (two-digit year + fractional day) to Julian Date
+//! using the Spacetrack Report #3 formula.  GMST is computed via the
+//! IAU 1982 formula, sufficient for SGP4 accuracy.
+
 use crate::tle::newtypes::{EpochDay, EpochYear};
 
 // ---------------------------------------------------------------------------

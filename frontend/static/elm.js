@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.O.C === region.T.C)
+	if (region.P.B === region.U.B)
 	{
-		return 'on line ' + region.O.C;
+		return 'on line ' + region.P.B;
 	}
-	return 'on lines ' + region.O.C + ' through ' + region.T.C;
+	return 'on lines ' + region.P.B + ' through ' + region.U.B;
 }
 
 
@@ -1857,9 +1857,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.aD,
-		impl.aV,
-		impl.aT,
+		impl.aE,
+		impl.aW,
+		impl.aU,
 		function() { return function() {} }
 	);
 });
@@ -2720,8 +2720,8 @@ var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
 		q: func(record.q),
-		P: record.P,
-		M: record.M
+		Q: record.Q,
+		N: record.N
 	}
 });
 
@@ -2990,10 +2990,10 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 
 		var value = result.a;
 		var message = !tag ? value : tag < 3 ? value.a : value.q;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.P;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.Q;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.M) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.N) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -3943,11 +3943,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.aD,
-		impl.aV,
-		impl.aT,
+		impl.aE,
+		impl.aW,
+		impl.aU,
 		function(sendToApp, initialModel) {
-			var view = impl.aW;
+			var view = impl.aX;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3979,12 +3979,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.aD,
-		impl.aV,
-		impl.aT,
+		impl.aE,
+		impl.aW,
+		impl.aU,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.N && impl.N(sendToApp)
-			var view = impl.aW;
+			var divertHrefToApp = impl.O && impl.O(sendToApp)
+			var view = impl.aX;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -3992,12 +3992,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.av);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.aw);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.aU) && (_VirtualDom_doc.title = title = doc.aU);
+				(title !== doc.aV) && (_VirtualDom_doc.title = title = doc.aV);
 			});
 		}
 	);
@@ -4053,12 +4053,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.aM;
-	var onUrlRequest = impl.aN;
+	var onUrlChange = impl.aN;
+	var onUrlRequest = impl.aO;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		N: function(sendToApp)
+		O: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4074,9 +4074,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.ah === next.ah
-							&& curr.X === next.X
-							&& curr.ae.a === next.ae.a
+							&& curr.ai === next.ai
+							&& curr.Y === next.Y
+							&& curr.af.a === next.af.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4084,13 +4084,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		aD: function(flags)
+		aE: function(flags)
 		{
-			return A3(impl.aD, flags, _Browser_getUrl(), key);
+			return A3(impl.aE, flags, _Browser_getUrl(), key);
 		},
+		aX: impl.aX,
 		aW: impl.aW,
-		aV: impl.aV,
-		aT: impl.aT
+		aU: impl.aU
 	});
 }
 
@@ -4156,17 +4156,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { aB: 'hidden', aw: 'visibilitychange' }
+		? { aC: 'hidden', ax: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { aB: 'mozHidden', aw: 'mozvisibilitychange' }
+		? { aC: 'mozHidden', ax: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { aB: 'msHidden', aw: 'msvisibilitychange' }
+		? { aC: 'msHidden', ax: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { aB: 'webkitHidden', aw: 'webkitvisibilitychange' }
-		: { aB: 'hidden', aw: 'visibilitychange' };
+		? { aC: 'webkitHidden', ax: 'webkitvisibilitychange' }
+		: { aC: 'hidden', ax: 'visibilitychange' };
 }
 
 
@@ -4247,12 +4247,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		al: _Browser_getScene(),
-		ao: {
-			aq: _Browser_window.pageXOffset,
-			ar: _Browser_window.pageYOffset,
-			ap: _Browser_doc.documentElement.clientWidth,
-			W: _Browser_doc.documentElement.clientHeight
+		am: _Browser_getScene(),
+		ap: {
+			ar: _Browser_window.pageXOffset,
+			as: _Browser_window.pageYOffset,
+			aq: _Browser_doc.documentElement.clientWidth,
+			X: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4262,8 +4262,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		ap: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		W: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		aq: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		X: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4286,15 +4286,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			al: {
-				ap: node.scrollWidth,
-				W: node.scrollHeight
+			am: {
+				aq: node.scrollWidth,
+				X: node.scrollHeight
 			},
-			ao: {
-				aq: node.scrollLeft,
-				ar: node.scrollTop,
-				ap: node.clientWidth,
-				W: node.clientHeight
+			ap: {
+				ar: node.scrollLeft,
+				as: node.scrollTop,
+				aq: node.clientWidth,
+				X: node.clientHeight
 			}
 		};
 	});
@@ -4324,18 +4324,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			al: _Browser_getScene(),
-			ao: {
-				aq: x,
-				ar: y,
-				ap: _Browser_doc.documentElement.clientWidth,
-				W: _Browser_doc.documentElement.clientHeight
+			am: _Browser_getScene(),
+			ap: {
+				ar: x,
+				as: y,
+				aq: _Browser_doc.documentElement.clientWidth,
+				X: _Browser_doc.documentElement.clientHeight
 			},
-			az: {
-				aq: x + rect.left,
-				ar: y + rect.top,
-				ap: rect.width,
-				W: rect.height
+			aA: {
+				ar: x + rect.left,
+				as: y + rect.top,
+				aq: rect.width,
+				X: rect.height
 			}
 		};
 	});
@@ -4874,7 +4874,7 @@ var $elm$url$Url$Http = 0;
 var $elm$url$Url$Https = 1;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {V: fragment, X: host, ab: path, ae: port_, ah: protocol, ai: query};
+		return {W: fragment, Y: host, ac: path, af: port_, ai: protocol, aj: query};
 	});
 var $elm$core$String$contains = _String_contains;
 var $elm$core$String$length = _String_length;
@@ -5161,8 +5161,11 @@ var $author$project$Ports$initGlobe = _Platform_outgoingPort(
 	});
 var $author$project$Main$init = function (_v0) {
 	return _Utils_Tuple2(
-		{m: $elm$core$Maybe$Nothing, J: false, j: false, I: _List_Nil, y: _List_Nil, D: $elm$core$Maybe$Nothing},
+		{m: $elm$core$Maybe$Nothing, K: false, j: false, I: _List_Nil, C: _List_Nil, D: $elm$core$Maybe$Nothing, J: ''},
 		$author$project$Ports$initGlobe(0));
+};
+var $author$project$Main$LoadTleFile = function (a) {
+	return {$: 1, a: a};
 };
 var $author$project$Main$PropagationError = function (a) {
 	return {$: 5, a: a};
@@ -5178,11 +5181,13 @@ var $elm$json$Json$Decode$string = _Json_decodeString;
 var $author$project$Ports$propagationError = _Platform_incomingPort('propagationError', $elm$json$Json$Decode$string);
 var $elm$json$Json$Decode$value = _Json_decodeValue;
 var $author$project$Ports$propagationResult = _Platform_incomingPort('propagationResult', $elm$json$Json$Decode$value);
+var $author$project$Ports$receiveFileContents = _Platform_incomingPort('receiveFileContents', $elm$json$Json$Decode$string);
 var $author$project$Ports$tleFileParsed = _Platform_incomingPort('tleFileParsed', $elm$json$Json$Decode$value);
 var $author$project$Main$subscriptions = function (_v0) {
 	return $elm$core$Platform$Sub$batch(
 		_List_fromArray(
 			[
+				$author$project$Ports$receiveFileContents($author$project$Main$LoadTleFile),
 				$author$project$Ports$tleFileParsed($author$project$Main$TleFileParsed),
 				$author$project$Ports$propagationResult($author$project$Main$PropagationResult),
 				$author$project$Ports$propagationError($author$project$Main$PropagationError)
@@ -5209,13 +5214,13 @@ var $author$project$Main$encodeGeoPoint = function (pt) {
 			[
 				_Utils_Tuple2(
 				'lat',
-				$elm$json$Json$Encode$float(pt.aF)),
+				$elm$json$Json$Encode$float(pt.aG)),
 				_Utils_Tuple2(
 				'lon',
-				$elm$json$Json$Encode$float(pt.aJ)),
+				$elm$json$Json$Encode$float(pt.aK)),
 				_Utils_Tuple2(
 				'alt',
-				$elm$json$Json$Encode$float(pt.at))
+				$elm$json$Json$Encode$float(pt.au))
 			]));
 };
 var $elm$json$Json$Encode$list = F2(
@@ -5232,7 +5237,7 @@ var $author$project$Main$encodeTrack = function (points) {
 };
 var $author$project$Types$GeoPoint = F4(
 	function (latDeg, lonDeg, altKm, minutesSinceEpoch) {
-		return {at: altKm, aF: latDeg, aJ: lonDeg, aK: minutesSinceEpoch};
+		return {au: altKm, aG: latDeg, aK: lonDeg, aL: minutesSinceEpoch};
 	});
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $elm$json$Json$Decode$float = _Json_decodeFloat;
@@ -5270,6 +5275,17 @@ var $elm$core$List$drop = F2(
 			}
 		}
 	});
+var $elm$core$List$filter = F2(
+	function (isGood, list) {
+		return A3(
+			$elm$core$List$foldr,
+			F2(
+				function (x, xs) {
+					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
+				}),
+			_List_Nil,
+			list);
+	});
 var $elm$core$List$head = function (list) {
 	if (list.b) {
 		var x = list.a;
@@ -5279,16 +5295,8 @@ var $elm$core$List$head = function (list) {
 		return $elm$core$Maybe$Nothing;
 	}
 };
-var $elm$core$Maybe$map = F2(
-	function (f, maybe) {
-		if (!maybe.$) {
-			var value = maybe.a;
-			return $elm$core$Maybe$Just(
-				f(value));
-		} else {
-			return $elm$core$Maybe$Nothing;
-		}
-	});
+var $elm$core$String$lines = _String_lines;
+var $elm$core$Basics$neq = _Utils_notEqual;
 var $elm$json$Json$Encode$int = _Json_wrap;
 var $author$project$Ports$propagateSatellite = _Platform_outgoingPort(
 	'propagateSatellite',
@@ -5298,24 +5306,25 @@ var $author$project$Ports$propagateSatellite = _Platform_outgoingPort(
 				[
 					_Utils_Tuple2(
 					'count',
-					$elm$json$Json$Encode$int($.ax)),
+					$elm$json$Json$Encode$int($.ay)),
 					_Utils_Tuple2(
 					'line0',
-					$elm$json$Json$Encode$string($.aG)),
-					_Utils_Tuple2(
-					'line1',
 					$elm$json$Json$Encode$string($.aH)),
 					_Utils_Tuple2(
-					'line2',
+					'line1',
 					$elm$json$Json$Encode$string($.aI)),
 					_Utils_Tuple2(
+					'line2',
+					$elm$json$Json$Encode$string($.aJ)),
+					_Utils_Tuple2(
 					'startMin',
-					$elm$json$Json$Encode$float($.aR)),
+					$elm$json$Json$Encode$float($.aS)),
 					_Utils_Tuple2(
 					'stepMin',
-					$elm$json$Json$Encode$float($.aS))
+					$elm$json$Json$Encode$float($.aT))
 				]));
 	});
+var $elm$core$String$trim = _String_trim;
 var $elm$core$Maybe$withDefault = F2(
 	function (_default, maybe) {
 		if (!maybe.$) {
@@ -5326,22 +5335,34 @@ var $elm$core$Maybe$withDefault = F2(
 		}
 	});
 var $author$project$Main$propagateSelected = F2(
-	function (satellites, index) {
-		return A2(
-			$elm$core$Maybe$withDefault,
-			$elm$core$Platform$Cmd$none,
-			A2(
-				$elm$core$Maybe$map,
-				function (_v0) {
-					return $author$project$Ports$propagateSatellite(
-						{ax: 90, aG: '', aH: '', aI: '', aR: 0, aS: 1});
-				},
+	function (tleText, index) {
+		var nonEmptyLines = A2(
+			$elm$core$List$filter,
+			function (l) {
+				return $elm$core$String$trim(l) !== '';
+			},
+			$elm$core$String$lines(tleText));
+		var lineAt = function (i) {
+			return A2(
+				$elm$core$Maybe$withDefault,
+				'',
 				$elm$core$List$head(
-					A2($elm$core$List$drop, index, satellites))));
+					A2($elm$core$List$drop, i, nonEmptyLines)));
+		};
+		var base = index * 3;
+		return $author$project$Ports$propagateSatellite(
+			{
+				ay: 90,
+				aH: lineAt(base),
+				aI: lineAt(base + 1),
+				aJ: lineAt(base + 2),
+				aS: 0,
+				aT: 1
+			});
 	});
 var $author$project$Types$SatelliteInfo = F4(
 	function (name, noradId, periodMinutes, isDeepSpace) {
-		return {aE: isDeepSpace, _: name, aL: noradId, ac: periodMinutes};
+		return {aF: isDeepSpace, aa: name, aM: noradId, ad: periodMinutes};
 	});
 var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $elm$json$Json$Decode$int = _Json_decodeInt;
@@ -5360,14 +5381,14 @@ var $author$project$Main$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{J: true}),
+						{K: true}),
 					$elm$core$Platform$Cmd$none);
 			case 1:
 				var contents = msg.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{m: $elm$core$Maybe$Nothing, j: true}),
+						{m: $elm$core$Maybe$Nothing, j: true, J: contents}),
 					$author$project$Ports$parseTleFile(contents));
 			case 2:
 				var value = msg.a;
@@ -5380,7 +5401,7 @@ var $author$project$Main$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{m: $elm$core$Maybe$Nothing, j: false, y: sats}),
+							{m: $elm$core$Maybe$Nothing, j: false, C: sats}),
 						$elm$core$Platform$Cmd$none);
 				} else {
 					var err = _v1.a;
@@ -5403,7 +5424,7 @@ var $author$project$Main$update = F2(
 							j: true,
 							D: $elm$core$Maybe$Just(index)
 						}),
-					A2($author$project$Main$propagateSelected, model.y, index));
+					A2($author$project$Main$propagateSelected, model.J, index));
 			case 4:
 				var value = msg.a;
 				var _v2 = A2(
@@ -5442,6 +5463,7 @@ var $author$project$Main$update = F2(
 					$elm$core$Platform$Cmd$none);
 		}
 	});
+var $elm$html$Html$div = _VirtualDom_node('div');
 var $elm$html$Html$Attributes$stringProperty = F2(
 	function (key, string) {
 		return A2(
@@ -5450,9 +5472,6 @@ var $elm$html$Html$Attributes$stringProperty = F2(
 			$elm$json$Json$Encode$string(string));
 	});
 var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
-var $elm$html$Html$div = _VirtualDom_node('div');
-var $elm$html$Html$h1 = _VirtualDom_node('h1');
-var $elm$html$Html$Attributes$id = $elm$html$Html$Attributes$stringProperty('id');
 var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
 var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
 var $author$project$Main$viewError = function (maybeErr) {
@@ -5555,7 +5574,7 @@ var $author$project$Main$viewSatelliteList = F2(
 												]),
 											_List_fromArray(
 												[
-													$elm$html$Html$text(sat._)
+													$elm$html$Html$text(sat.aa)
 												])),
 											A2(
 											$elm$html$Html$span,
@@ -5567,12 +5586,22 @@ var $author$project$Main$viewSatelliteList = F2(
 												[
 													$elm$html$Html$text(
 													$elm$core$String$fromFloat(
-														$elm$core$Basics$round(sat.ac * 10) / 10) + ' min')
+														$elm$core$Basics$round(sat.ad * 10) / 10) + ' min')
 												]))
 										]));
 							}),
 						satellites))
 				]));
+	});
+var $elm$core$Maybe$map = F2(
+	function (f, maybe) {
+		if (!maybe.$) {
+			var value = maybe.a;
+			return $elm$core$Maybe$Just(
+				f(value));
+		} else {
+			return $elm$core$Maybe$Nothing;
+		}
 	});
 var $elm$html$Html$p = _VirtualDom_node('p');
 var $author$project$Main$viewSelectedInfo = function (model) {
@@ -5609,7 +5638,7 @@ var $author$project$Main$viewSelectedInfo = function (model) {
 								_List_Nil,
 								_List_fromArray(
 									[
-										$elm$html$Html$text(sat._)
+										$elm$html$Html$text(sat.aa)
 									])),
 								A2(
 								$elm$html$Html$p,
@@ -5617,7 +5646,7 @@ var $author$project$Main$viewSelectedInfo = function (model) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'NORAD ID: ' + $elm$core$String$fromInt(sat.aL))
+										'NORAD ID: ' + $elm$core$String$fromInt(sat.aM))
 									])),
 								A2(
 								$elm$html$Html$p,
@@ -5625,7 +5654,7 @@ var $author$project$Main$viewSelectedInfo = function (model) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'Period: ' + ($elm$core$String$fromFloat(sat.ac) + ' min'))
+										'Period: ' + ($elm$core$String$fromFloat(sat.ad) + ' min'))
 									])),
 								A2(
 								$elm$html$Html$p,
@@ -5633,7 +5662,7 @@ var $author$project$Main$viewSelectedInfo = function (model) {
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										sat.aE ? 'Deep space (SDP4)' : 'Near earth (SGP4)')
+										sat.aF ? 'Deep space (SDP4)' : 'Near earth (SGP4)')
 									])),
 								A2(
 								$elm$html$Html$p,
@@ -5647,49 +5676,22 @@ var $author$project$Main$viewSelectedInfo = function (model) {
 							]));
 				},
 				$elm$core$List$head(
-					A2($elm$core$List$drop, idx, model.y))));
+					A2($elm$core$List$drop, idx, model.C))));
 	}
 };
 var $author$project$Main$view = function (model) {
 	return A2(
 		$elm$html$Html$div,
+		_List_Nil,
 		_List_fromArray(
 			[
-				$elm$html$Html$Attributes$class('app')
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('sidebar')
-					]),
-				_List_fromArray(
-					[
-						A2(
-						$elm$html$Html$h1,
-						_List_Nil,
-						_List_fromArray(
-							[
-								$elm$html$Html$text('Orbital')
-							])),
-						$author$project$Main$viewError(model.m),
-						$author$project$Main$viewLoading(model.j),
-						A2($author$project$Main$viewSatelliteList, model.y, model.D),
-						$author$project$Main$viewSelectedInfo(model)
-					])),
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('globe-container'),
-						$elm$html$Html$Attributes$id('globe')
-					]),
-				_List_Nil)
+				$author$project$Main$viewError(model.m),
+				$author$project$Main$viewLoading(model.j),
+				A2($author$project$Main$viewSatelliteList, model.C, model.D),
+				$author$project$Main$viewSelectedInfo(model)
 			]));
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{aD: $author$project$Main$init, aT: $author$project$Main$subscriptions, aV: $author$project$Main$update, aW: $author$project$Main$view});
+	{aE: $author$project$Main$init, aU: $author$project$Main$subscriptions, aW: $author$project$Main$update, aX: $author$project$Main$view});
 _Platform_export({'Main':{'init':$author$project$Main$main(
 	$elm$json$Json$Decode$succeed(0))(0)}});}(this));

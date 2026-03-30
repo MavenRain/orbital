@@ -2,9 +2,14 @@
 name = "orbital-core"
 version = "0.1.0"
 edition.workspace = true
+description = "SGP4/SDP4 orbit propagation with categorical structure via comp-cat-rs"
+license = "MIT"
+repository = "https://github.com/oobi/orbital"
+keywords = ["sgp4", "orbit", "satellite", "tle", "propagation"]
+categories = ["science", "aerospace"]
 
 [dependencies]
-comp-cat-rs = { path = "../../../comp-cat-rs" }
+comp-cat-rs = "0.4.0"
 
 [lints.clippy]
 all = "deny"

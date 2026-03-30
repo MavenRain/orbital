@@ -1,3 +1,9 @@
+//! Orbit propagation: SGP4, SDP4, and the free category pipeline.
+//!
+//! This module implements the SGP4 algorithm for near-earth satellites and
+//! provides a stub for SDP4 (deep-space).  The propagation pipeline is
+//! modeled as a free category using comp-cat-rs's `Graph`/`Path`/`interpret`.
+
 pub mod classify;
 pub mod constants;
 pub mod pipeline;

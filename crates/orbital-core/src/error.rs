@@ -1,3 +1,9 @@
+//! Error types for the orbital-core crate.
+//!
+//! A single `Error` enum covers all failure modes: TLE parsing, propagation
+//! divergence, checksum validation, and free category composition.  Each
+//! variant wraps enough context for a meaningful error message.
+
 use crate::tle::newtypes::LineNumber;
 
 /// All errors in the orbital-core crate.

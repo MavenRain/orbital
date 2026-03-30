@@ -2,7 +2,7 @@ module Main exposing (main)
 
 import Browser
 import Html exposing (Html, button, div, h1, h2, li, p, span, text, ul)
-import Html.Attributes exposing (class, id, style)
+import Html.Attributes exposing (class)
 import Html.Events exposing (onClick)
 import Json.Decode as D
 import Json.Encode as E
@@ -15,6 +15,7 @@ import Types exposing (GeoPoint, SatelliteInfo, geoPointDecoder, satelliteInfoDe
 
 type alias Model =
     { satellites : List SatelliteInfo
+    , tleFileText : String
     , selectedIndex : Maybe Int
     , orbitTrack : List GeoPoint
     , error : Maybe String
@@ -26,6 +27,7 @@ type alias Model =
 init : () -> ( Model, Cmd Msg )
 init _ =
     ( { satellites = []
+      , tleFileText = ""
       , selectedIndex = Nothing
       , orbitTrack = []
       , error = Nothing
@@ -58,7 +60,7 @@ update msg model =
             ( { model | globeReady = True }, Cmd.none )
 
         LoadTleFile contents ->
-            ( { model | loading = True, error = Nothing }
+            ( { model | loading = True, error = Nothing, tleFileText = contents }
             , Ports.parseTleFile contents
             )
 
@@ -83,7 +85,7 @@ update msg model =
 
         SelectSatellite index ->
             ( { model | selectedIndex = Just index, loading = True }
-            , propagateSelected model.satellites index
+            , propagateSelected model.tleFileText index
             )
 
         PropagationResult value ->
@@ -111,26 +113,31 @@ update msg model =
             )
 
 
-propagateSelected : List SatelliteInfo -> Int -> Cmd Msg
-propagateSelected satellites index =
-    satellites
-        |> List.drop index
-        |> List.head
-        |> Maybe.map
-            (\_ ->
-                -- We need the raw TLE lines, not just the info.
-                -- For now, send the satellite index back to JS which
-                -- will look up the TLE lines from the original file.
-                Ports.propagateSatellite
-                    { line0 = ""
-                    , line1 = ""
-                    , line2 = ""
-                    , startMin = 0
-                    , stepMin = 1
-                    , count = 90
-                    }
-            )
-        |> Maybe.withDefault Cmd.none
+propagateSelected : String -> Int -> Cmd Msg
+propagateSelected tleText index =
+    let
+        nonEmptyLines =
+            tleText
+                |> String.lines
+                |> List.filter (\l -> String.trim l /= "")
+
+        lineAt i =
+            nonEmptyLines
+                |> List.drop i
+                |> List.head
+                |> Maybe.withDefault ""
+
+        base =
+            index * 3
+    in
+    Ports.propagateSatellite
+        { line0 = lineAt base
+        , line1 = lineAt (base + 1)
+        , line2 = lineAt (base + 2)
+        , startMin = 0
+        , stepMin = 1
+        , count = 90
+        }
 
 
 encodeTrack : List GeoPoint -> E.Value
@@ -153,7 +160,8 @@ encodeGeoPoint pt =
 subscriptions : Model -> Sub Msg
 subscriptions _ =
     Sub.batch
-        [ Ports.tleFileParsed TleFileParsed
+        [ Ports.receiveFileContents LoadTleFile
+        , Ports.tleFileParsed TleFileParsed
         , Ports.propagationResult PropagationResult
         , Ports.propagationError PropagationError
         ]
@@ -164,15 +172,11 @@ subscriptions _ =
 
 view : Model -> Html Msg
 view model =
-    div [ class "app" ]
-        [ div [ class "sidebar" ]
-            [ h1 [] [ text "Orbital" ]
-            , viewError model.error
-            , viewLoading model.loading
-            , viewSatelliteList model.satellites model.selectedIndex
-            , viewSelectedInfo model
-            ]
-        , div [ class "globe-container", id "globe" ] []
+    div []
+        [ viewError model.error
+        , viewLoading model.loading
+        , viewSatelliteList model.satellites model.selectedIndex
+        , viewSelectedInfo model
         ]
 
 

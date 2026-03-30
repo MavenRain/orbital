@@ -1,3 +1,8 @@
+//! Two-Line Element (TLE) set parsing and representation.
+//!
+//! Provides the [`Tle`] struct with validated newtypes for all orbital elements,
+//! and a parser that returns `Io<Error, Tle>` for lazy, fallible parsing.
+
 pub mod newtypes;
 pub mod parse;
 

@@ -3,6 +3,7 @@ port module Ports exposing
     , parseTleFile
     , propagateSatellite
     , updateOrbitTrack
+    , receiveFileContents
     , tleFileParsed
     , propagationResult
     , propagationError
@@ -31,6 +32,11 @@ port propagateSatellite :
 port initGlobe : () -> Cmd msg
 
 port updateOrbitTrack : E.Value -> Cmd msg
+
+
+-- Incoming: JS -> Elm (file contents from drag-drop or file picker)
+
+port receiveFileContents : (String -> msg) -> Sub msg
 
 
 -- Incoming: WASM -> JS -> Elm

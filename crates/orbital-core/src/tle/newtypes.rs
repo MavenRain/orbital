@@ -1,3 +1,9 @@
+//! Newtypes for TLE orbital elements.
+//!
+//! Every TLE field is represented as a newtype with private internals
+//! and a validated constructor.  Angular quantities are stored in radians
+//! internally but constructed from degrees where that is the TLE convention.
+
 use crate::error::{Error, TleParseDetail};
 
 // ---------------------------------------------------------------------------

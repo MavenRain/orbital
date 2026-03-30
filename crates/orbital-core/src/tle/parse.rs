@@ -1,3 +1,11 @@
+//! TLE parser.
+//!
+//! Parses three-line TLE sets (name + line 1 + line 2) into the [`Tle`] struct.
+//! Handles TLE-specific number formats: implied-decimal eccentricity and
+//! scientific notation without the leading "0." or "E".  Validates checksums.
+//!
+//! Returns `Io<Error, Tle>` for lazy evaluation via comp-cat-rs.
+
 use comp_cat_rs::effect::io::Io;
 
 use crate::error::{Error, TleParseDetail};
@@ -415,5 +423,27 @@ mod tests {
         let val = parse_tle_scientific(" 00000+0", "test")?;
         assert!((val - 0.0).abs() < 1e-15);
         Ok(())
+    }
+
+    #[test]
+    fn parse_tiangong_tle_succeeds() -> Result<(), Error> {
+        parse_tle(
+            "TIANGONG",
+            "1 48274U 21035A   24045.38741100  .00015720  00000-0  18614-3 0  9993",
+            "2 48274  41.4720 157.3210 0005390 282.4110  77.6356 15.61052866157635",
+        )
+        .run()
+        .map(|_| ())
+    }
+
+    #[test]
+    fn parse_hst_tle_succeeds() -> Result<(), Error> {
+        parse_tle(
+            "HST",
+            "1 20580U 90037B   24044.81517361  .00001264  00000-0  64072-4 0  9996",
+            "2 20580  28.4688 138.4362 0002585 120.2784 239.8455 15.09759513422261",
+        )
+        .run()
+        .map(|_| ())
     }
 }
