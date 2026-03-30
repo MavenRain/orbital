@@ -133,15 +133,14 @@ use orbital_core::propagation::sgp4::SgpInit;
 use orbital_core::time::series::geodetic_stream;
 use orbital_core::tle::newtypes::MinutesSinceEpoch;
 
-// Parse a TLE (returns Io<Error, Tle>)
-let tle = parse_tle(name_line, line1, line2).run()?;
-
-// Initialize the propagator
-let init = SgpInit::from_tle(&tle)?;
-
-// Generate a stream of 90 geodetic positions, 1 minute apart
-let stream = geodetic_stream(&init, MinutesSinceEpoch::new(0.0), 1.0, 90);
-let positions = stream.collect().run()?;
+// Build the entire pipeline as a single Io value, then run once.
+let positions = parse_tle(name_line, line1, line2)
+    .flat_map(|tle| {
+        let init = SgpInit::from_tle(&tle)?;
+        geodetic_stream(&init, MinutesSinceEpoch::new(0.0), 1.0, 90)
+            .collect()
+    })
+    .run()?;
 
 // Each position has latitude, longitude, altitude, and time
 positions.iter().for_each(|p| {
